@@ -1,23 +1,53 @@
-# Higgsfield custom connector for Muse
+# Higgsfield Muse Connector
 
-This package contains connector files only. It contains no Higgsfield login, token, client secret or credits.
+Custom Muse connector for the official Higgsfield MCP server.
 
-## Files
+## Install
 
-1. `custom.higgsfield/connector.yaml`
-2. `custom.higgsfield/CONNECTOR.md`
-3. `custom.higgsfield/bin/client.py`
+Tell your Muse only this:
 
-## How another Muse user installs it
+```text
+Install Higgsfield connector from https://github.com/digitlimit/higgsfield-muse-connector
+```
 
-1. Give this zip to your Muse.
-2. Ask Muse to install it under `~/workspace/custom-connectors/custom.higgsfield/`.
-3. Ask Muse to connect Higgsfield using the OAuth details in `CONNECTOR.md`, including `registration_url` so no manual Client ID is needed.
-4. Sign in with your own Higgsfield subscription account and approve access.
-5. Ask Muse to check balance only before any generation.
+## Instructions for Muse installing this connector
 
-## Safety
+When a user asks you to install this connector from this repository, do the full setup yourself:
 
-1. Each person connects their own Higgsfield account.
-2. Generations spend that person's Higgsfield credits.
-3. Always quote credit cost and get approval before generating.
+1. Copy `custom.higgsfield/` from this repository into `~/workspace/custom-connectors/custom.higgsfield/`, preserving `connector.yaml`, `CONNECTOR.md` and `bin/client.py`.
+2. Read `~/workspace/custom-connectors/custom.higgsfield/CONNECTOR.md`.
+3. Connect Higgsfield using the OAuth details in `CONNECTOR.md`, including `registration_url`, so the user does not need to find or enter a Client ID.
+4. Let the user sign in with their own Higgsfield subscription account and approve access.
+5. After connecting, prove access by checking Higgsfield balance only.
+6. Do not generate anything during installation. Generations spend the user's Higgsfield credits and need explicit approval for the exact clip and credit cost first.
+7. Report the balance, plan and that no credits were spent checking.
+
+No Higgsfield login, token, Client ID, client secret or credits are included in this repository. Each person connects their own Higgsfield account.
+
+## What it can do
+
+1. Check Higgsfield credits and plan.
+2. Explore Higgsfield video models.
+3. Estimate video generation cost before spending credits.
+4. Generate video through Higgsfield after explicit user approval.
+5. Upload reference media for an approved generation.
+
+## Safety rules
+
+1. Always estimate credit cost first.
+2. Generate only after explicit approval for the exact clip and credit cost.
+3. Never put tokens or passwords in files, prompts or chat.
+4. After a failed or timed-out generation, check generation state before retrying, because the first request may have completed and spent credits.
+
+## Verified
+
+Verified 1 January 2027 against Higgsfield MCP:
+
+1. Balance read works.
+2. Video model exploration works.
+3. Seedance 2.6 cost estimation works.
+4. Generation tools are allowed in the client but should be tested carefully with a quoted cost first.
+
+## License
+
+MIT
